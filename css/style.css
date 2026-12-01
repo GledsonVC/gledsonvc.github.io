@@ -48,16 +48,23 @@ body {
         color var(--speed) var(--easing);
     font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Centraliza e limita a largura máxima das áreas principais da página */
+.cabecalho,
+main,
+.rodape {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
 /* Cabeçalho que mantém o perfil na esquerda e o botão na direita */
 .cabecalho {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    max-width: 900px;
-    margin: 0 auto;
     padding: 20px;
-    width: 100%;
 }
 
 /* Coloca a foto e o nome lado a lado */
@@ -78,11 +85,6 @@ body {
 
 /* Remove margens padrão do título para alinhar perfeitamente */
 .perfil h1 {
-    margin: 0;
-}
-
-/* Remove margens padrão do título para alinhar perfeitamente com o botão */
-.cabecalho h1 {
     margin: 0;
 }
 
@@ -146,10 +148,7 @@ body {
 /* Área interna que segura as nuvens, estrelas, sol e lua */
 .toggle__content {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     overflow: hidden;
     border-radius: 100vh;
     display: block;
@@ -192,7 +191,6 @@ body {
 .toggle__indicator {
     height: 100%;
     aspect-ratio: 1; /* Mantém proporção 1:1 (quadrado) */
-    border-radius: 0%;
     display: grid;
     place-items: center; /* Centraliza o astro */
     padding: 3%;
@@ -353,13 +351,10 @@ body {
     }
 }
 
-/* Mantém o conteúdo principal alinhado à mesma largura do cabeçalho */
+/* Espaçamento e flexibilidade do conteúdo principal */
 main {
-    max-width: 900px;
-    margin: 0 auto;
     padding: 0 20px 40px 20px;
     flex: 1;
-    width: 100%;
 }
 
 /* Espaçamento entre as seções da página */
@@ -400,9 +395,6 @@ div.contato {
 
 /* Rodapé alinhado com o restante da página */
 .rodape {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
     padding: 20px;
     text-align: center;
     font-size: 0.9rem;
@@ -412,6 +404,67 @@ div.contato {
 
 .rodape p {
     margin: 0;
+}
+
+/* Estilização dos botões de ícones */
+.tech-btn {
+    background: hsl(219 30% 50% / 0.14);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.tech-btn img {
+    display: block;
+    width: 44px;
+    height: 44px;
+}
+
+/* Deixa os ícones pretos (GitHub e Markdown) brancos no modo escuro */
+[data-dark-mode="true"] .tech-btn img[alt="Github"],
+[data-dark-mode="true"] .tech-btn img[alt="Markdown"] {
+    filter: invert(1);
+}
+
+.tech-btn:hover,
+.tech-btn.ativo {
+    border-color: hsl(204, 53%, 47%);
+    transform: translateY(-3px);
+}
+
+/* Caixa de detalhes travada exatamente no mesmo pixel */
+.tech-detalhes {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: hsl(219 30% 50% / 0.12);
+    border: 1px solid hsl(219 30% 50% / 0.25);
+    height: 175px;
+    overflow-y: auto;
+}
+
+.tech-detalhes h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.2rem;
+}
+
+.tech-resumo {
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+.tech-detalhes p:last-child {
+    margin: 0;
+    line-height: 1.5;
 }
 
 /* Ajustes responsivos para telas de celular */
@@ -441,15 +494,11 @@ div.contato {
     }
 }
 
-/* Acessibilidade para usuários que preferem redução de movimento */
+/* Acessibilidade: desativa todas as animações e transições para quem prefere movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
-    .toggle,
-    .toggle__backdrop,
-    .toggle__star,
-    .moon,
-    .stars path,
-    .stars g,
-    .contato a {
+    *,
+    *::before,
+    *::after {
         transition: none !important;
         animation: none !important;
     }

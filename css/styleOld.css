@@ -1,0 +1,513 @@
+/* Aplica o modelo de caixa border-box a todos os elementos para facilitar o controle de tamanhos e preenchimentos */
+*,
+*:after,
+*:before {
+    box-sizing: border-box;
+}
+
+/* Variáveis globais de configuração do tema e do botão */
+:root {
+    --slide-ease: cubic-bezier(
+        0.4,
+        -0.3,
+        0.6,
+        1.3
+    ); /* Curva de animação com efeito elástico */
+    --easing: var(--slide-ease); /* Define a curva padrão das transições */
+    --speed: 0.5s; /* Duração de todas as animações (meio segundo) */
+    --width: 80px; /* Largura do botão */
+    --ar: 10 / 4; /* Proporção (Aspect Ratio) de largura por altura do botão */
+    --ray: hsl(0 0% 100% / 0.5); /* Cor dos raios de luz das nuvens */
+    --sun: hsl(47, 91%, 58%); /* Cor amarela do sol */
+    --moon: hsl(212, 13%, 82%); /* Cor cinza claro da lua */
+    --crater: hsl(
+        221,
+        16%,
+        68%
+    ); /* Cor cinza mais escuro das crateras da lua */
+    --bg: hsl(219, 30%, 88%); /* Cor de fundo da página no modo claro */
+    --color: hsl(219, 30%, 20%); /* Cor do texto no modo claro */
+}
+
+/* Altera as cores de fundo e texto quando o atributo data-dark-mode="true" está ativo no body */
+[data-dark-mode="true"] {
+    --bg: hsl(219, 30%, 12%); /* Fundo escuro */
+    --color: hsl(219, 30%, 98%); /* Texto claro */
+}
+
+/* Estilização do corpo da página */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--color);
+    transition:
+        background var(--speed) var(--easing),
+        color var(--speed) var(--easing);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Cabeçalho que mantém o perfil na esquerda e o botão na direita */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+}
+
+/* Coloca a foto e o nome lado a lado */
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Deixa a foto de perfil perfeitamente redonda */
+.perfil img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Remove margens padrão do título para alinhar perfeitamente */
+.perfil h1 {
+    margin: 0;
+}
+
+/* Aplica a cor de raio/brilho na primeira camada das nuvens */
+.toggle__backdrop:first-of-type .clouds path:first-of-type {
+    fill: var(--ray);
+}
+
+/* Estilo principal do botão (contêiner externo) */
+.toggle {
+    -webkit-tap-highlight-color: transparent; /* Remove o destaque azul ao tocar em telas mobile */
+    width: var(--width); /* Usa a largura definida na variável --width */
+    flex-shrink: 0;
+    z-index: 9999; /* Mantém o botão acima de outros elementos */
+    will-change: transform; /* Otimiza a performance da animação no navegador */
+    isolation: isolate; /* Cria um novo contexto de empilhamento para evitar bugs visuais */
+    aspect-ratio: var(
+        --ar
+    ); /* Mantém a proporção 10:4 entre largura e altura */
+    border-radius: 100vh; /* Deixa as bordas totalmente arredondadas (formato de pílula) */
+    border: 0; /* Remove a borda padrão do botão */
+    position: relative; /* Mantém o botão alinhado dentro do cabeçalho */
+    padding: 0;
+    overflow: hidden; /* Corta tudo que sair de dentro das bordas arredondadas */
+    cursor: pointer; /* Muda o cursor para a mãozinha de clique */
+    transition: background var(--speed) var(--easing); /* Suaviza a transição entre céu de dia e de noite */
+    --sky: hsl(204, 53%, 47%);
+    --night: hsl(229, 25%, 16%);
+    outline-color: transparent;
+    /* Calcula dinamicamente a cor do céu entre dia (var(--dark) = 0) e noite (var(--dark) = 1) */
+    background: hsl(
+        calc(204 + (var(--dark, 0) * 25))
+            calc((53 - (var(--dark, 0) * 28)) * 1%)
+            calc((47 - (var(--dark, 0) * 31)) * 1%)
+    );
+    /* Sombras externas proporcionalmente calculadas com base na largura (--width) */
+    box-shadow:
+        calc(var(--width) * 0) calc(var(--width) * 0.02)
+            calc(var(--width) * 0.01) calc(var(--width) * -0.0025)
+            hsl(210 10% 100% / 0.95),
+        calc(var(--width) * 0) calc(var(--width) * -0.02)
+            calc(var(--width) * 0.01) calc(var(--width) * -0.0025)
+            hsl(210 10% 10% / 0.2),
+        calc(var(--width) * 0) calc(var(--width) * 0.02)
+            calc(var(--width) * 0.5) 0 hsl(210 10% 100% / 0.15);
+}
+
+/* Pseudo-elemento que cria a sombra interna (efeito de profundidade no botão) */
+.toggle:after {
+    content: "";
+    position: absolute;
+    inset: 0; /* Ocupa toda a área do botão */
+    box-shadow:
+        calc(var(--width) * 0) calc(var(--width) * -0.025)
+            calc(var(--width) * 0.025) 0 hsl(210 10% 10% / 0.15) inset,
+        calc(var(--width) * 0) calc(var(--width) * 0.025)
+            calc(var(--width) * 0.025) 0 hsl(210 10% 10% / 0.65) inset;
+    border-radius: 100vh;
+}
+
+/* Área interna que segura as nuvens, estrelas, sol e lua */
+.toggle__content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    border-radius: 100vh;
+    display: block;
+    clip-path: inset(
+        0 0 0 0 round 100vh
+    ); /* Garante o recorte arredondado em todos os navegadores */
+}
+
+/* Cenário de fundo (nuvens e estrelas) que sobe e desce conforme o estado do botão */
+.toggle__backdrop {
+    overflow: visible !important;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    left: 0;
+    transition: translate var(--speed) var(--easing);
+    /* Move o cenário verticalmente ao alternar entre dia e noite */
+    translate: 0 calc(var(--dark, 0) * (100% - (4 / 10 * var(--width))));
+}
+
+/* Ajusta o efeito elástico das nuvens quando o botão volta para o modo claro */
+[aria-pressed="false"] .toggle__backdrop:last-of-type {
+    transition-timing-function: cubic-bezier(0.2, -0.6, 0.7, 1.6);
+}
+
+/* Remove o atraso na animação das estrelas ao voltar para o modo claro */
+[aria-pressed="false"] .stars path {
+    transition-delay: 0s;
+}
+
+/* Estiliza cada estrela individualmente para crescerem quando o modo escuro ativa */
+.stars path {
+    transform-box: fill-box;
+    transform-origin: 25% 50%;
+    scale: calc(0.25 + (var(--dark, 0) * 0.75));
+    transition: scale var(--speed) calc(var(--speed) * 0.5) var(--easing);
+}
+
+/* Espaço quadrado que posiciona o círculo do sol/lua dentro do botão */
+.toggle__indicator {
+    height: 100%;
+    aspect-ratio: 1; /* Mantém proporção 1:1 (quadrado) */
+
+    display: grid;
+    place-items: center; /* Centraliza o astro */
+    padding: 3%;
+}
+
+/* Contêiner redondo que guarda o Sol e a Lua */
+.toggle__star {
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%; /* Deixa perfeitamente redondo */
+    position: relative;
+    transition: translate var(--speed) var(--easing);
+    translate: calc((var(--dark, 0) * -10%) + 5%) 0;
+}
+
+/* Esfera do Sol */
+.sun {
+    background: var(--sun);
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    /* Sombras internas para dar volume 3D ao Sol */
+    box-shadow:
+        calc(var(--width) * 0.01) calc(var(--width) * 0.01)
+            calc(var(--width) * 0.02) 0 hsl(210 10% 100% / 0.95) inset,
+        calc(var(--width) * -0.01) calc(var(--width) * -0.01)
+            calc(var(--width) * 0.02) 0 hsl(210 10% 20% / 0.5) inset;
+}
+
+/* Esfera da Lua (desliza para cobrir o Sol quando o modo escuro ativa) */
+.moon {
+    position: absolute;
+    inset: -1%;
+    border-radius: 50%;
+    background: var(--moon);
+    transition: translate var(--speed) ease-in-out;
+    /* Começa 100% deslocada para a direita e vai para 0% no modo escuro */
+    translate: calc((100 - (var(--dark, 0) * 100)) * 1%) 0%;
+    box-shadow:
+        calc(var(--width) * 0.01) calc(var(--width) * 0.01)
+            calc(var(--width) * 0.02) 0 hsl(210 10% 100% / 0.95) inset,
+        calc(var(--width) * -0.01) calc(var(--width) * -0.01)
+            calc(var(--width) * 0.02) 0 hsl(210 10% 10% / 0.95) inset;
+}
+
+/* Estilo base das crateras da Lua */
+.moon__crater {
+    position: absolute;
+    background: var(--crater);
+    border-radius: 50%;
+    width: calc(var(--size, 10) * 1%);
+    aspect-ratio: 1;
+    left: calc(var(--x) * 1%);
+    top: calc(var(--y) * 1%);
+    box-shadow:
+        calc(var(--width) * 0.01) calc(var(--width) * 0.01)
+            calc(var(--width) * 0.01) 0 hsl(210 10% 6% / 0.25) inset,
+        0 calc(var(--width) * 0.005) calc(var(--width) * 0.01) 0
+            hsl(210 10% 100% / 0.25);
+}
+
+/* Tamanho e posição da 1ª cratera */
+.moon__crater:nth-of-type(1) {
+    --size: 18;
+    --x: 40;
+    --y: 15;
+}
+
+/* Tamanho e posição da 2ª cratera */
+.moon__crater:nth-of-type(2) {
+    --size: 20;
+    --x: 65;
+    --y: 58;
+}
+
+/* Tamanho e posição da 3ª cratera */
+.moon__crater:nth-of-type(3) {
+    --size: 34;
+    --x: 18;
+    --y: 40;
+}
+
+/* Halos de luz translúcidos ao redor do Sol/Lua */
+.toggle__star:before {
+    content: "";
+    z-index: -1;
+    width: 356%;
+    background:
+        radial-gradient(hsl(0 0% 100% / 0.25) 40%, transparent 40.5%),
+        radial-gradient(hsl(0 0% 100% / 0.25) 56%, transparent 56.5%)
+            hsl(0 0% 100% / 0.25);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transition: translate var(--speed) var(--easing);
+    translate: calc((50 - (var(--dark, 0) * 4)) * -1%) -50%;
+}
+
+/* Sombra projetada pelo Sol/Lua sobre o fundo */
+.toggle__star:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: hsl(0 0% 0% / 0.5);
+    filter: blur(4px);
+    translate: 2% 4%;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* Trilho que desliza o Sol/Lua da esquerda para a direita */
+.toggle__indicator-wrapper {
+    position: absolute;
+    inset: 0;
+    transition: translate var(--speed) var(--slide-ease);
+    /* Calcula a distância exata do deslizamento usando a largura (--width) */
+    translate: calc(var(--dark, 0) * (var(--width) - (4 / 10 * var(--width)))) 0;
+}
+
+/* Ativa a variável --dark como 1 quando o botão é pressionado */
+[aria-pressed="true"] {
+    --dark: 1;
+}
+
+/* Define o ponto de origem para a animação de piscar das estrelas */
+.stars g {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+}
+
+/* Faz grupos específicos de estrelas piscarem em tempos diferentes */
+.stars g:nth-of-type(3) {
+    animation: twinkle 4s -2s infinite;
+}
+
+.stars g:nth-of-type(11) {
+    animation: twinkle 6s -2s infinite;
+}
+
+.stars g:nth-of-type(9) {
+    animation: twinkle 4s -1s infinite;
+}
+
+/* Animação que faz a estrela encolher até sumir e voltar ao normal */
+@keyframes twinkle {
+    0%,
+    40%,
+    60%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0);
+    }
+}
+
+/* Mantém o conteúdo principal alinhado à mesma largura do cabeçalho */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+    flex: 1;
+    width: 100%;
+}
+
+/* Espaçamento entre as seções da página */
+section {
+    margin-bottom: 32px;
+}
+
+/* Garante que a imagem SVG se adapte à largura da tela em celulares */
+.apresentacao img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Grade flexível para os botões de contato */
+div.contato {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Efeito de elevação suave nos links de redes sociais */
+.contato a {
+    display: inline-flex;
+    transition: transform 0.2s ease;
+}
+
+.contato a:hover {
+    transform: translateY(-2px);
+}
+
+/* Espaçamento uniforme para os ícones de linguagens e ferramentas */
+.tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Rodapé alinhado com o restante da página */
+.rodape {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    border-top: 1px solid hsl(219 30% 50% / 0.2);
+}
+
+.rodape p {
+    margin: 0;
+}
+
+/* Estilização dos botões de ícones */
+.tech-btn {
+    background: hsl(219 30% 50% / 0.14);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.tech-btn img {
+    display: block;
+    width: 44px;
+    height: 44px;
+}
+
+/* Deixa os ícones pretos (GitHub e Markdown) brancos no modo escuro */
+[data-dark-mode="true"] .tech-btn img[alt="Github"],
+[data-dark-mode="true"] .tech-btn img[alt="Markdown"] {
+    filter: invert(1);
+}
+
+.tech-btn:hover,
+.tech-btn.ativo {
+    border-color: hsl(204, 53%, 47%);
+    transform: translateY(-3px);
+}
+
+/* Caixa de detalhes travada exatamente no mesmo pixel */
+.tech-detalhes {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: hsl(219 30% 50% / 0.12);
+    border: 1px solid hsl(219 30% 50% / 0.25);
+    height: 175px;
+    overflow-y: auto;
+}
+
+.tech-detalhes h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.2rem;
+}
+
+.tech-resumo {
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+.tech-detalhes p:last-child {
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Ajustes responsivos para telas de celular */
+@media (max-width: 600px) {
+    :root {
+        --width: 55px; /* Diminui o botão proporcionalmente sem quebrar a animação */
+    }
+
+    .cabecalho {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .perfil {
+        gap: 10px;
+        min-width: 0; /* Permite que o bloco de texto encolha sem criar barra horizontal */
+    }
+
+    .perfil img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .perfil h1 {
+        font-size: 1.15rem; /* Reduz o tamanho do nome para caber ao lado da foto e do botão */
+        line-height: 1.2;
+    }
+}
+
+/* Acessibilidade para usuários que preferem redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+    .toggle,
+    .toggle__backdrop,
+    .toggle__star,
+    .moon,
+    .stars path,
+    .stars g,
+    .contato a {
+        transition: none !important;
+        animation: none !important;
+    }
+}
