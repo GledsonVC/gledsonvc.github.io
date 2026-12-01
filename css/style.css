@@ -2,6 +2,13 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 
+@font-face {
+    font-family: "Bitcount";
+    src: url("../assets/fonts/BitcountSingle-VariableFont_CRSV\,ELSH\,ELXP\,slnt\,wght.ttf");
+    font-weight: normal;
+    font-style: normal;
+}
+
 /* Aplica o modelo de caixa border-box a todos os elementos para facilitar o controle de tamanhos e preenchimentos */
 *,
 *:after,
@@ -89,6 +96,7 @@ main,
 
 /* Remove margens padrão do título para alinhar perfeitamente */
 .perfil h1 {
+    font-family: "Bitcount";
     margin: 0;
 }
 
