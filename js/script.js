@@ -60,6 +60,9 @@ const mostrarDetalhes = (botao) => {
     caixaDetalhes.hidden = false;
 };
 
+/* ===================================
+   CONTROLE DE AUDIO
+   =================================== */
 // Escuta interações de mouse (mouseover), clique/toque (click) e teclado (focusin) no contêiner pai
 ["mouseover", "click", "focusin"].forEach((evento) => {
     containerTech.addEventListener(evento, (e) => {
@@ -69,4 +72,18 @@ const mostrarDetalhes = (botao) => {
         // Se encontrou um botão válido, exibe os detalhes correspondentes
         if (botao) mostrarDetalhes(botao);
     });
+});
+
+const audio = document.getElementById("musicaFundo");
+
+// Tenta tocar imediatamente ao carregar
+audio.play().catch(() => {
+    // Se o navegador bloquear, toca no primeiro clique do usuário na página
+    document.addEventListener(
+        "click",
+        () => {
+            audio.play();
+        },
+        { once: true },
+    );
 });
