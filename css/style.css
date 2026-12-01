@@ -414,6 +414,33 @@ div.contato {
     margin: 0;
 }
 
+/* Ajustes responsivos para telas de celular */
+@media (max-width: 600px) {
+    :root {
+        --width: 55px; /* Diminui o botão proporcionalmente sem quebrar a animação */
+    }
+
+    .cabecalho {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .perfil {
+        gap: 10px;
+        min-width: 0; /* Permite que o bloco de texto encolha sem criar barra horizontal */
+    }
+
+    .perfil img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .perfil h1 {
+        font-size: 1.15rem; /* Reduz o tamanho do nome para caber ao lado da foto e do botão */
+        line-height: 1.2;
+    }
+}
+
 /* Acessibilidade para usuários que preferem redução de movimento */
 @media (prefers-reduced-motion: reduce) {
     .toggle,
