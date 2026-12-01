@@ -37,7 +37,10 @@
 
 /* Estilização do corpo da página */
 body {
+    display: flex;
+    flex-direction: column;
     min-height: 100vh;
+    margin: 0;
     background: var(--bg);
     color: var(--color);
     transition:
@@ -45,15 +48,37 @@ body {
         color var(--speed) var(--easing);
     font-family: Arial, Helvetica, sans-serif;
 }
-
-/* Cabeçalho que mantém o título na esquerda e o botão na direita */
+/* Cabeçalho que mantém o perfil na esquerda e o botão na direita */
 .cabecalho {
     display: flex;
-    justify-content: space-between; /* Empurra o título para a esquerda e o botão para a direita */
-    align-items: center; /* Centraliza os dois verticalmente na mesma linha */
-    gap: 16px; /* Garante uma distância mínima entre o texto e o botão no celular */
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
     padding: 20px;
     width: 100%;
+}
+
+/* Coloca a foto e o nome lado a lado */
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Deixa a foto de perfil perfeitamente redonda */
+.perfil img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Remove margens padrão do título para alinhar perfeitamente */
+.perfil h1 {
+    margin: 0;
 }
 
 /* Remove margens padrão do título para alinhar perfeitamente com o botão */
@@ -79,7 +104,7 @@ body {
     ); /* Mantém a proporção 10:4 entre largura e altura */
     border-radius: 100vh; /* Deixa as bordas totalmente arredondadas (formato de pílula) */
     border: 0; /* Remove a borda padrão do botão */
-    position: relative; /* Fixa o botão no canto superior direito da página */
+    position: relative; /* Mantém o botão alinhado dentro do cabeçalho */
     padding: 0;
     overflow: hidden; /* Corta tudo que sair de dentro das bordas arredondadas */
     cursor: pointer; /* Muda o cursor para a mãozinha de clique */
@@ -306,12 +331,15 @@ body {
 .stars g:nth-of-type(3) {
     animation: twinkle 4s -2s infinite;
 }
+
 .stars g:nth-of-type(11) {
     animation: twinkle 6s -2s infinite;
 }
+
 .stars g:nth-of-type(9) {
     animation: twinkle 4s -1s infinite;
 }
+
 /* Animação que faz a estrela encolher até sumir e voltar ao normal */
 @keyframes twinkle {
     0%,
@@ -325,13 +353,76 @@ body {
     }
 }
 
+/* Mantém o conteúdo principal alinhado à mesma largura do cabeçalho */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+    flex: 1;
+    width: 100%;
+}
+
+/* Espaçamento entre as seções da página */
+section {
+    margin-bottom: 32px;
+}
+
+/* Garante que a imagem SVG se adapte à largura da tela em celulares */
+.apresentacao img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Grade flexível para os botões de contato */
+div.contato {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Efeito de elevação suave nos links de redes sociais */
+.contato a {
+    display: inline-flex;
+    transition: transform 0.2s ease;
+}
+
+.contato a:hover {
+    transform: translateY(-2px);
+}
+
+/* Espaçamento uniforme para os ícones de linguagens e ferramentas */
+.tecnologias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Rodapé alinhado com o restante da página */
+.rodape {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    border-top: 1px solid hsl(219 30% 50% / 0.2);
+}
+
+.rodape p {
+    margin: 0;
+}
+
+/* Acessibilidade para usuários que preferem redução de movimento */
 @media (prefers-reduced-motion: reduce) {
     .toggle,
     .toggle__backdrop,
     .toggle__star,
     .moon,
     .stars path,
-    .stars g {
+    .stars g,
+    .contato a {
         transition: none !important;
         animation: none !important;
     }

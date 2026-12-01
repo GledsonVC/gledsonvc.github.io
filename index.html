@@ -6,16 +6,19 @@
         <meta name="author" content="Gledson Vasconcellos Cavalheiro" />
         <link
             rel="shortcut icon"
-            href="./assets/images/nomeGledson.svg"
+            href="assets/icons/favicon.ico"
             type="image/x-icon"
         />
         <link rel="stylesheet" href="css/style.css" />
         <script src="js/script.js" defer></script>
         <title>GledsonVC</title>
     </head>
-    <body data-dark-mode="true">
+    <body>
         <header class="cabecalho">
-            <h1>Bem-vindo(a)</h1>
+            <div class="perfil">
+                <img src="assets/images/perfil.jpg" alt="Foto de Gledson" />
+                <h1>Gledson Vasconcellos Cavalheiro</h1>
+            </div>
 
             <button class="toggle" aria-pressed="true" title="Toggle Dark Mode">
                 <span class="toggle__container">
@@ -170,97 +173,156 @@
             </button>
         </header>
 
-        <p>Gosto muito da área de programação e tecnologia!</p>
-        <img src="./assets/images/nomeGledson.svg" alt="Gledson" />
+        <main>
+            <section class="apresentacao">
+                <h2>Bem-vindo(a)</h2>
+                <p>Gosto muito da área de programação e tecnologia!</p>
+                <img src="./assets/images/nomeGledson.svg" alt="Gledson" />
+            </section>
 
-        <h2>Contato e redes sociais.</h2>
-        <a class="contato" href="mailto:gledsonvc@gmail.com"
-            ><img
-                src="https://img.shields.io/badge/-gmail-%23333?style=for-the-badge&logo=gmail"
-                alt="gmail"
-        /></a>
-        <a
-            href="https://discord.com/users/256265935696953356"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><img
-                src="https://img.shields.io/badge/-discord-%230077B5?style=for-the-badge&logo=discord&logoColor=white"
-                alt="discord"
-        /></a>
-        <a
-            href="https://wa.me/5511963400096"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><img
-                src="https://img.shields.io/badge/-whatsapp-%23128C7E?style=for-the-badge&logo=whatsapp"
-                alt="whatsapp"
-        /></a>
-        <a
-            href="https://www.facebook.com/gledsonvc"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><img
-                src="https://img.shields.io/badge/-Facebook-%230866ff?style=for-the-badge&logo=facebook"
-                alt="facebook"
-        /></a>
-        <a
-            href="https://instagram.com/gledsonvc/"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><img
-                src="https://img.shields.io/badge/-Instagram-%23E4405F?style=for-the-badge&logo=instagram"
-                alt="instagram"
-        /></a>
-        <a
-            href="https://www.linkedin.com/in/gledsonvasconcelloscavalheiro"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><img
-                src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin"
-                alt="linkedin"
-        /></a>
-        <a
-            href="https://www.youtube.com/@gle613"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><img
-                src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube"
-                alt="youtube"
-        /></a>
-        <a
-            href="https://github.com/GledsonVC"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><img
-                src="https://img.shields.io/badge/-github-%23333?style=for-the-badge&logo=github"
-                alt="github"
-        /></a>
+            <section class="secao-contato">
+                <h2>Contato e redes sociais</h2>
+                <div class="contato">
+                    <a
+                        class="contato"
+                        href="mailto:gledsonvc@gmail.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                            src="https://img.shields.io/badge/-gmail-%23333?style=for-the-badge&logo=gmail"
+                            alt="gmail"
+                    /></a>
+                    <a
+                        href="https://discord.com/users/256265935696953356"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                            src="https://img.shields.io/badge/-discord-%230077B5?style=for-the-badge&logo=discord&logoColor=white"
+                            alt="discord"
+                    /></a>
+                    <a
+                        href="https://wa.me/5511963400096"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                            src="https://img.shields.io/badge/-whatsapp-%23128C7E?style=for-the-badge&logo=whatsapp"
+                            alt="whatsapp"
+                    /></a>
+                    <a
+                        href="https://www.facebook.com/gledsonvc"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                            src="https://img.shields.io/badge/-Facebook-%230866ff?style=for-the-badge&logo=facebook"
+                            alt="facebook"
+                    /></a>
+                    <a
+                        href="https://instagram.com/gledsonvc/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                            src="https://img.shields.io/badge/-Instagram-%23E4405F?style=for-the-badge&logo=instagram"
+                            alt="instagram"
+                    /></a>
+                    <a
+                        href="https://www.linkedin.com/in/gledsonvasconcelloscavalheiro"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                            src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin"
+                            alt="linkedin"
+                    /></a>
+                    <a
+                        href="https://www.youtube.com/@gle613"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                            src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube"
+                            alt="youtube"
+                    /></a>
+                    <a
+                        href="https://github.com/GledsonVC"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><img
+                            src="https://img.shields.io/badge/-github-%23333?style=for-the-badge&logo=github"
+                            alt="github"
+                    /></a>
+                </div>
+            </section>
 
-        <h2>Linguagens, frameworks e ferramentas de trabalho utilizadas.</h2>
+            <section class="secao-tecnologias">
+                <h2>
+                    Linguagens, frameworks e ferramentas de trabalho utilizadas
+                </h2>
+                <div class="tecnologias">
+                    <img
+                        src="https://skillicons.dev/icons?i=html"
+                        alt="icone HTML"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=css"
+                        alt="icone CSS"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=js"
+                        alt="icone JavaScript"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=md"
+                        alt="icone Markdown"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=bootstrap"
+                        alt="icone Bootstrap"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=php"
+                        alt="icone PHP"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=py"
+                        alt="icone Python"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=git"
+                        alt="icone Git"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=github"
+                        alt="icone Github"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=vscode"
+                        alt="icone VScode"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=mysql"
+                        alt="icone MySQL"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=linux"
+                        alt="icone Linux"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=raspberrypi"
+                        alt="icone Raspbian"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=ubuntu"
+                        alt="icone Ubuntu"
+                    />
+                    <img
+                        src="https://skillicons.dev/icons?i=windows"
+                        alt="icone Windows"
+                    />
+                </div>
+            </section>
+        </main>
 
-        <img src="https://skillicons.dev/icons?i=html" alt="icone HTML" />
-        <img src="https://skillicons.dev/icons?i=css" alt="icone CSS" />
-        <img src="https://skillicons.dev/icons?i=js" alt="icone JavaScript" />
-        <img src="https://skillicons.dev/icons?i=md" alt="icone Markdown" />
-        <img
-            src="https://skillicons.dev/icons?i=bootstrap"
-            alt="icone Bootstrap"
-        />
-        <img src="https://skillicons.dev/icons?i=discord" alt="icone Discord" />
-        <img src="https://skillicons.dev/icons?i=php" alt="icone PHP" />
-        <img src="https://skillicons.dev/icons?i=py" alt="icone Python" />
-        <img src="https://skillicons.dev/icons?i=git" alt="icone Git" />
-        <img src="https://skillicons.dev/icons?i=github" alt="icone Github" />
-        <img src="https://skillicons.dev/icons?i=vscode" alt="icone VScode" />
-        <img src="https://skillicons.dev/icons?i=mysql" alt="icone MySQL" />
-        <img src="https://skillicons.dev/icons?i=linux" alt="icone Linux" />
-        <img
-            src="https://skillicons.dev/icons?i=raspberrypi"
-            alt="icone Raspbian"
-        />
-        <img src="https://skillicons.dev/icons?i=ubuntu" alt="icone Ubuntu" />
-        <img src="https://skillicons.dev/icons?i=windows" alt="icone Windows" />
-
+        <footer class="rodape">
+            <p>&copy; 2026 GledsonVC</p>
+        </footer>
         <!-- 
 <details>
   <summary>
@@ -274,7 +336,6 @@
   JavaScript | Linguagem de programação | JavaScript é uma linguagem de programação interpretada estruturada, de script em alto nível com tipagem dinâmica fraca e multiparadigma. Juntamente com HTML e CSS, o JavaScript é uma das três principais tecnologias da World Wide Web.
   Markdown | Linguagem de marcação | Markdown é uma linguagem simples de marcação originalmente criada por John Gruber e Aaron Swartz. Markdown converte seu texto em HTML válido. Markdown é frequentemente usado para formatar arquivos README, para escrever mensagens em fóruns de discussão online e para criar rich text usando um editor de texto simples.
   Bootstrap | Framework web | Bootstrap é um framework web com código-fonte aberto para desenvolvimento de componentes de interface e front-end para sites e aplicações web, usando HTML, CSS e JavaScript, baseado em modelos de design para a tipografia, melhorando a experiência do usuário em um site amigável e responsivo.
-  Discord | Comunicador | Discord é uma plataforma social de mensagens instantâneas e VoIP que permite a comunicação por meio de chamadas de voz, videochamadas, mensagens de texto e mídias. A comunicação pode ser privada ou realizada em comunidades virtuais chamadas "servidores"
   PHP | Linguagem de programação | PHP é uma linguagem interpretada livre, usada originalmente apenas para o desenvolvimento de aplicações presentes e atuantes no lado do servidor, capazes de gerar conteúdo dinâmico na World Wide Web.
   Python | Linguagem de programação | Python é uma linguagem de programação de alto nível, interpretada de script, imperativa, orientada a objetos, funcional, de tipagem dinâmica e forte. Foi lançada por Guido van Rossum em 1991.
   Git | Controle de versões local | Git é um sistema de controle de versões distribuído, usado principalmente no desenvolvimento de software, mas pode ser usado para registrar o histórico de edições de qualquer tipo de arquivo.
