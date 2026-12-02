@@ -511,6 +511,11 @@ div.contato {
     gap: 16px;
 }
 
+/* Remove a margem padrão do parágrafo para centralizar na altura do player */
+.rodape p {
+    margin: 0;
+}
+
 /* Contêiner com borda neon para o player de áudio */
 .player-neon {
     display: inline-flex;
