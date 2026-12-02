@@ -100,3 +100,22 @@ containerTech.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") fecharDetalhes();
 });
+
+/* ===================================
+   EFEITO NEON NO PLAYER DE ÁUDIO
+   =================================== */
+
+const playerWrapper = document.querySelector(".player-neon");
+const audioPlayer = playerWrapper?.querySelector("audio");
+
+if (playerWrapper && audioPlayer) {
+    audioPlayer.addEventListener("play", () => {
+        playerWrapper.classList.add("tocando");
+    });
+
+    ["pause", "ended"].forEach((evento) => {
+        audioPlayer.addEventListener(evento, () => {
+            playerWrapper.classList.remove("tocando");
+        });
+    });
+}

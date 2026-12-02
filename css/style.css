@@ -511,13 +511,54 @@ div.contato {
     gap: 16px;
 }
 
-.rodape p {
-    margin: 0;
+/* Contêiner com borda neon para o player de áudio */
+.player-neon {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    z-index: 0;
+    border-radius: 50px;
+    max-width: 100%;
 }
 
-.rodape audio {
+.player-neon:before {
+    content: "";
+    background: linear-gradient(
+        45deg,
+        #ff0000,
+        #ff7300,
+        #fffb00,
+        #48ff00,
+        #00ffd5,
+        #002bff,
+        #7a00ff,
+        #ff00c8,
+        #ff0000
+    );
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(6px);
+    width: calc(100% + 6px);
+    height: calc(100% + 6px);
+    animation: brilhar 20s linear infinite;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+    border-radius: 50px;
+}
+
+/* Acende o brilho neon enquanto a música estiver tocando */
+.player-neon.tocando:before {
+    opacity: 1;
+}
+
+.player-neon audio {
     height: 36px;
     max-width: 100%;
+    display: block;
+    border-radius: 50px;
 }
 
 /* Estilização dos botões de ícones */
