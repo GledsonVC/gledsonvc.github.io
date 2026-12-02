@@ -5,23 +5,21 @@
 // Seleciona o botão principal de alternância de tema
 const BUTTON = document.querySelector(".toggle");
 
-// Verifica se o usuário já escolheu um tema anteriormente e se o sistema operacional prefere o modo escuro
-const temaSalvo = localStorage.getItem("dark-mode");
-const prefereEscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+// Lê o estado que já foi definido pelo script do <head>
+let isDark = document.documentElement.getAttribute("data-dark-mode") === "true";
 
-// Define o estado inicial: prioriza o que foi salvo no navegador; caso contrário, usa o padrão do sistema
-let isDark = temaSalvo !== null ? temaSalvo === "true" : prefereEscuro;
-
-// Atualiza os atributos no HTML para disparar as cores e animações do CSS
+// Atualiza os atributos no <html> e no botão
 const aplicarTema = (dark) => {
-    document.body.setAttribute("data-dark-mode", dark);
+    document.documentElement.setAttribute("data-dark-mode", dark);
     BUTTON.setAttribute("aria-pressed", dark);
 };
 
-// Aplica o tema logo que a página carrega
+// Sincroniza o estado visual do botão assim que o script carrega
 aplicarTema(isDark);
+requestAnimationFrame(() => {
+    document.documentElement.classList.remove("sem-transicao");
+});
 
-// Inverte o tema ao clicar no botão, atualiza a tela e salva a nova escolha no navegador
 BUTTON.addEventListener("click", () => {
     isDark = !isDark;
     aplicarTema(isDark);
@@ -42,10 +40,21 @@ const descritivoTech = document.getElementById("tech-descritivo");
 // Armazena qual botão está selecionado no momento para evitar percorrer toda a lista a cada troca
 let botaoAtivo = null;
 
-// Atualiza o destaque visual do botão e preenche a caixa com os dados da tecnologia escolhida
-const mostrarDetalhes = (botao) => {
-    // Interrompe a execução se o usuário interagir com o botão que já está aberto
-    if (botao === botaoAtivo) return;
+// Fecha a caixa de detalhes e remove o destaque do botão ativo
+const fecharDetalhes = () => {
+    if (!botaoAtivo) return;
+    botaoAtivo.classList.remove("ativo");
+    caixaDetalhes.hidden = true;
+    botaoAtivo = null;
+};
+
+// Atualiza o destaque visual do botão e alterna a exibição da caixa de detalhes
+const mostrarDetalhes = (botao, permitirFechar = false) => {
+    // Se clicou no botão que já está ativo, fecha a caixa
+    if (botao === botaoAtivo) {
+        if (permitirFechar) fecharDetalhes();
+        return;
+    }
 
     // Remove o destaque do botão anterior (se existir) e aplica ao novo
     botaoAtivo?.classList.remove("ativo");
@@ -60,30 +69,34 @@ const mostrarDetalhes = (botao) => {
     caixaDetalhes.hidden = false;
 };
 
-/* ===================================
-   CONTROLE DE AUDIO
-   =================================== */
-// Escuta interações de mouse (mouseover), clique/toque (click) e teclado (focusin) no contêiner pai
-["mouseover", "click", "focusin"].forEach((evento) => {
-    containerTech.addEventListener(evento, (e) => {
-        // Identifica se o alvo da interação foi um botão de tecnologia (ou a imagem dentro dele)
-        const botao = e.target.closest(".tech-btn");
+// Controla se o botão acabou de receber foco via clique para evitar fechar na mesma hora
+let ignorarProximoClick = false;
 
-        // Se encontrou um botão válido, exibe os detalhes correspondentes
-        if (botao) mostrarDetalhes(botao);
-    });
+containerTech.addEventListener("focusin", (e) => {
+    const botao = e.target.closest(".tech-btn");
+    if (!botao) return;
+
+    // Se o botão não estava ativo, o focusin abre e avisa o click para não fechar
+    if (botao !== botaoAtivo) {
+        mostrarDetalhes(botao, false);
+        ignorarProximoClick = true;
+    }
 });
 
-const audio = document.getElementById("musicaFundo");
+containerTech.addEventListener("click", (e) => {
+    const botao = e.target.closest(".tech-btn");
+    if (!botao) return;
 
-// Tenta tocar imediatamente ao carregar
-audio.play().catch(() => {
-    // Se o navegador bloquear, toca no primeiro clique do usuário na página
-    document.addEventListener(
-        "click",
-        () => {
-            audio.play();
-        },
-        { once: true },
-    );
+    // Ignora o primeiro click causado pelo foco do próprio clique
+    if (ignorarProximoClick) {
+        ignorarProximoClick = false;
+        return;
+    }
+
+    mostrarDetalhes(botao, true);
+});
+
+// Fecha a caixa de detalhes ao pressionar a tecla Escape
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") fecharDetalhes();
 });

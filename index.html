@@ -1,17 +1,68 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-br" class="sem-transicao">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="author" content="Gledson Vasconcellos Cavalheiro" />
-        <link
-            rel="shortcut icon"
-            href="./assets/icons/favicon.ico"
-            type="image/x-icon"
-        />
-        <link rel="stylesheet" href="./css/style.css" />
         <script src="js/script.js" defer></script>
         <title>GledsonVC</title>
+
+        <!-- Descrição para mecanismos de busca (Google) -->
+        <meta
+            name="description"
+            content="Portfólio de Gledson Vasconcellos Cavalheiro — Desenvolvedor e entusiasta de programação e tecnologia."
+        />
+
+        <!-- Ícone da aba do navegador (Favicon) -->
+        <link
+            rel="shortcut icon"
+            type="image/x-icon"
+            href="./assets/icons/favicon.ico"
+        />
+
+        <!-- Meta tags Open Graph (Prévia para WhatsApp, LinkedIn, Facebook, Discord) -->
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:title"
+            content="Gledson Vasconcellos Cavalheiro | Portfólio"
+        />
+        <meta
+            property="og:description"
+            content="Conheça minhas redes sociais, linguagens, frameworks e ferramentas de trabalho."
+        />
+        <meta property="og:image" content="https://gledsonvc.github.io/" />
+        <meta property="og:url" content="https://gledsonvc.github.io/" />
+
+        <!-- Meta tags para Twitter / X -->
+        <meta name="twitter:card" content="summary" />
+        <meta
+            name="twitter:title"
+            content="Gledson Vasconcellos Cavalheiro | Portfólio"
+        />
+        <meta
+            name="twitter:description"
+            content="Conheça minhas redes sociais, linguagens, frameworks e ferramentas de trabalho."
+        />
+        <meta name="twitter:image" content="https://seu-dominio-aqui.com" />
+
+        <!--Script para tirar o piscar de tela forçando para dark-mode com script local-->
+        <script>
+            (function () {
+                const temaSalvo = localStorage.getItem("dark-mode");
+                const prefereEscuro = window.matchMedia(
+                    "(prefers-color-scheme: dark)",
+                ).matches;
+                const isDark =
+                    temaSalvo !== null ? temaSalvo === "true" : prefereEscuro;
+                if (isDark) {
+                    document.documentElement.setAttribute(
+                        "data-dark-mode",
+                        "true",
+                    );
+                }
+            })();
+        </script>
+        <link rel="stylesheet" href="./css/style.css" />
     </head>
     <body>
         <header class="cabecalho">
@@ -177,7 +228,10 @@
             <section class="apresentacao">
                 <h2>Bem-vindo(a)</h2>
                 <p>Gosto muito da área de programação e tecnologia!</p>
-                <img src="./assets/images/nomeGledson.svg" alt="Gledson" />
+                <img
+                    src="./assets/images/nomeGledson.svg"
+                    alt="Imagen animada com nome Gledson"
+                />
             </section>
 
             <section class="secao-contato">
@@ -189,64 +243,64 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         ><img
-                            src="https://img.shields.io/badge/-gmail-%23333?style=for-the-badge&logo=gmail"
-                            alt="gmail"
+                            src="./assets/images/botaoContato/Gmail-Dark.svg"
+                            alt="gmail GledsonVC"
                     /></a>
                     <a
                         href="https://discord.com/users/256265935696953356"
                         target="_blank"
                         rel="noopener noreferrer"
                         ><img
-                            src="https://img.shields.io/badge/-discord-%230077B5?style=for-the-badge&logo=discord&logoColor=white"
-                            alt="discord"
+                            src="./assets/images/botaoContato/Discord.svg"
+                            alt="discord GledsonVC"
                     /></a>
                     <a
                         href="https://wa.me/5511963400096"
                         target="_blank"
                         rel="noopener noreferrer"
                         ><img
-                            src="https://img.shields.io/badge/-whatsapp-%23128C7E?style=for-the-badge&logo=whatsapp"
-                            alt="whatsapp"
+                            src="./assets/images/botaoContato/WhatsApp.svg"
+                            alt="whatsapp GledsonVC"
                     /></a>
                     <a
                         href="https://www.facebook.com/gledsonvc"
                         target="_blank"
                         rel="noopener noreferrer"
                         ><img
-                            src="https://img.shields.io/badge/-Facebook-%230866ff?style=for-the-badge&logo=facebook"
-                            alt="facebook"
+                            src="./assets/images/botaoContato/Facebook.svg"
+                            alt="facebook GledsonVC"
                     /></a>
                     <a
                         href="https://instagram.com/gledsonvc/"
                         target="_blank"
                         rel="noopener noreferrer"
                         ><img
-                            src="https://img.shields.io/badge/-Instagram-%23E4405F?style=for-the-badge&logo=instagram"
-                            alt="instagram"
+                            src="./assets/images/botaoContato/Instagram.svg"
+                            alt="instagram GledsonVC"
                     /></a>
                     <a
                         href="https://www.linkedin.com/in/gledsonvasconcelloscavalheiro"
                         target="_blank"
                         rel="noopener noreferrer"
                         ><img
-                            src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin"
-                            alt="linkedin"
+                            src="./assets/images/botaoContato/LinkedIn.svg"
+                            alt="linkedin GledsonVC"
                     /></a>
                     <a
                         href="https://www.youtube.com/@gle613"
                         target="_blank"
                         rel="noopener noreferrer"
                         ><img
-                            src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube"
-                            alt="youtube"
+                            src="./assets/images/botaoContato/YouTube.svg"
+                            alt="youtube GledsonVC"
                     /></a>
                     <a
                         href="https://github.com/GledsonVC"
                         target="_blank"
                         rel="noopener noreferrer"
                         ><img
-                            src="https://img.shields.io/badge/-github-%23333?style=for-the-badge&logo=github"
-                            alt="github"
+                            src="./assets/images/botaoContato/Github-Dark.svg"
+                            alt="github GledsonVC"
                     /></a>
                 </div>
             </section>
@@ -265,7 +319,7 @@
                         data-descritivo="HTML é uma linguagem de marcação utilizada na construção de páginas na Web. Documentos HTML podem ser interpretados por navegadores. A tecnologia é fruto da junção entre os padrões HyTime e SGML. HyTime é um padrão para a representação estruturada de hipermídia e conteúdo baseado em tempo."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=html"
+                            src="./assets/images/botaoTecnologia/HTML.svg"
                             alt="icone HTML"
                         />
                     </button>
@@ -278,7 +332,7 @@
                         data-descritivo="Cascading Style Sheets é um mecanismo para adicionar estilos a uma página web, aplicado diretamente nas tags HTML ou ficar contido dentro das tags &lt;style&gt;. Também é possível, adicionar estilos adicionando um link para um arquivo CSS que contém os estilos."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=css"
+                            src="./assets/images/botaoTecnologia/CSS.svg"
                             alt="icone CSS"
                         />
                     </button>
@@ -291,7 +345,7 @@
                         data-descritivo="JavaScript é uma linguagem de programação interpretada estruturada, de script em alto nível com tipagem dinâmica fraca e multiparadigma. Juntamente com HTML e CSS, o JavaScript é uma das três principais tecnologias da World Wide Web."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=js"
+                            src="./assets/images/botaoTecnologia/JavaScript.svg"
                             alt="icone JavaScript"
                         />
                     </button>
@@ -304,7 +358,7 @@
                         data-descritivo="Markdown é uma linguagem simples de marcação originalmente criada por John Gruber e Aaron Swartz. Markdown converte seu texto em HTML válido. Markdown é frequentemente usado para formatar arquivos README, para escrever mensagens em fóruns de discussão online e para criar rich text usando um editor de texto simples."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=md"
+                            src="./assets/images/botaoTecnologia/Markdown-Dark.svg"
                             alt="icone Markdown"
                         />
                     </button>
@@ -317,7 +371,7 @@
                         data-descritivo="Bootstrap é um framework web com código-fonte aberto para desenvolvimento de componentes de interface e front-end para sites e aplicações web, usando HTML, CSS e JavaScript, baseado em modelos de design para a tipografia, melhorando a experiência do usuário em um site amigável e responsivo."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=bootstrap"
+                            src="./assets/images/botaoTecnologia/Bootstrap.svg"
                             alt="icone Bootstrap"
                         />
                     </button>
@@ -330,7 +384,7 @@
                         data-descritivo="PHP é uma linguagem interpretada livre, usada originalmente apenas para o desenvolvimento de aplicações presentes e atuantes no lado do servidor, capazes de gerar conteúdo dinâmico na World Wide Web."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=php"
+                            src="./assets/images/botaoTecnologia/PHP-Dark.svg"
                             alt="icone PHP"
                         />
                     </button>
@@ -343,7 +397,7 @@
                         data-descritivo="Python é uma linguagem de programação de alto nível, interpretada de script, imperativa, orientada a objetos, funcional, de tipagem dinâmica e forte. Foi lançada por Guido van Rossum em 1991."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=py"
+                            src="./assets/images/botaoTecnologia/Python-Dark.svg"
                             alt="icone Python"
                         />
                     </button>
@@ -356,7 +410,7 @@
                         data-descritivo="Git é um sistema de controle de versões distribuído, usado principalmente no desenvolvimento de software, mas pode ser usado para registrar o histórico de edições de qualquer tipo de arquivo."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=git"
+                            src="./assets/images/botaoTecnologia/Git.svg"
                             alt="icone Git"
                         />
                     </button>
@@ -369,7 +423,7 @@
                         data-descritivo="GitHub é uma plataforma de hospedagem de código-fonte e arquivos com controle de versão usando o Git. Ele permite que programadores, utilitários ou qualquer usuário cadastrado na plataforma contribuam em projetos privados e/ou Open Source de qualquer lugar do mundo."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=github"
+                            src="./assets/images/botaoTecnologia/Github-Dark.svg"
                             alt="icone Github"
                         />
                     </button>
@@ -382,7 +436,7 @@
                         data-descritivo="O Visual Studio Code é um editor de código-fonte desenvolvido pela Microsoft para Windows, Linux e macOS. Ele inclui suporte para depuração, controle de versionamento Git incorporado, realce de sintaxe, complementação inteligente de código, snippets e refatoração de código."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=vscode"
+                            src="./assets/images/botaoTecnologia/VSCode-Dark.svg"
                             alt="icone VScode"
                         />
                     </button>
@@ -395,7 +449,7 @@
                         data-descritivo="O MySQL é um sistema de gerenciamento de banco de dados, que utiliza a linguagem SQL como interface. É atualmente um dos sistemas de gerenciamento de bancos de dados mais populares da Oracle Corporation, com mais de 10 milhões de instalações pelo mundo."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=mysql"
+                            src="./assets/images/botaoTecnologia/MySQL-Dark.svg"
                             alt="icone MySQL"
                         />
                     </button>
@@ -408,7 +462,7 @@
                         data-descritivo="Linux é um termo popularmente empregado para se referir a sistemas operativos ou sistemas operacionais que utilizam o núcleo Linux. O núcleo foi desenvolvido pelo programador finlandês Linus Torvalds, inspirado no sistema Minix."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=linux"
+                            src="./assets/images/botaoTecnologia/Linux-Dark.svg"
                             alt="icone Linux"
                         />
                     </button>
@@ -421,7 +475,7 @@
                         data-descritivo="Raspbian é uma variante do Debian baseada no ARM hard-float, sendo um porte da arquitetura Wheezy, otimizada para o conjunto de instruções ARMv6 do hardware do Raspberry Pi. Raspbian é uma palavra-valise ou siglonimização, composição de Raspberry Pi e Debian."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=raspberrypi"
+                            src="./assets/images/botaoTecnologia/RaspberryPi-Dark.svg"
                             alt="icone Raspbian"
                         />
                     </button>
@@ -434,11 +488,23 @@
                         data-descritivo="Ubuntu é um sistema operacional ou sistema operativo de código aberto, construído a partir do núcleo Linux, baseado no Debian e utiliza GNOME como ambiente de desktop de sua mais recente versão com suporte de longo prazo. Esta distribuição Linux é desenvolvida pela Canonical Ltd."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=ubuntu"
+                            src="./assets/images/botaoTecnologia/Ubuntu-Dark.svg"
                             alt="icone Ubuntu"
                         />
                     </button>
 
+                    <button
+                        type="button"
+                        class="tech-btn"
+                        data-nome="Kali-Linux"
+                        data-resumo="Sistema operacional"
+                        data-descritivo="Kali Linux é uma distribuição GNU/Linux baseada no Debian, considerado o sucessor do Back Track. É voltado principalmente para auditoria e segurança de computadores em geral. É desenvolvido e mantido pela Offensive Security Ltd."
+                    >
+                        <img
+                            src="./assets/images/botaoTecnologia/Kali-Dark.svg"
+                            alt="icone Kali-Linux"
+                        />
+                    </button>
                     <button
                         type="button"
                         class="tech-btn"
@@ -447,8 +513,34 @@
                         data-descritivo="Microsoft Windows é uma família de sistemas operacionais desenvolvidos, comercializados e vendidos pela Microsoft."
                     >
                         <img
-                            src="https://skillicons.dev/icons?i=windows"
+                            src="./assets/images/botaoTecnologia/Windows-Dark.svg"
                             alt="icone Windows"
+                        />
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tech-btn"
+                        data-nome="Bash"
+                        data-resumo="Shell"
+                        data-descritivo="Bash é um interpretador de comandos (shell) e uma linguagem de script desenvolvida para sistemas operacionais tipo Unix. Criado em 1989 por Brian Fox para o Projeto GNU, é uma alternativa livre e de código aberto ao Bourne shell."
+                    >
+                        <img
+                            src="./assets/images/botaoTecnologia/Bash-Dark.svg"
+                            alt="icone Bash"
+                        />
+                    </button>
+
+                    <button
+                        type="button"
+                        class="tech-btn"
+                        data-nome="Powershell"
+                        data-resumo="Shell"
+                        data-descritivo="PowerShell é um shell de linha de comando baseado em tarefas e linguagem de script desenvolvido sobre o .NET. Inicialmente apenas um componente do Windows, tornou-se código aberto e multiplataforma em 18 de agosto de 2016 com a introdução do PowerShell Core"
+                    >
+                        <img
+                            src="./assets/images/botaoTecnologia/Powershell-Dark.svg"
+                            alt="icone Powershell"
                         />
                     </button>
                 </div>

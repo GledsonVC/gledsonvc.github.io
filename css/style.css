@@ -16,6 +16,13 @@
     font-style: normal;
 }
 
+/*Evitar que o botão de tema deslize sozinho ao abrir a página*/
+.sem-transicao *,
+.sem-transicao *::before,
+.sem-transicao *::after {
+    transition: none !important;
+}
+
 /* Aplica o modelo de caixa border-box a todos os elementos para facilitar o controle de tamanhos e preenchimentos */
 *,
 *:after,
@@ -47,10 +54,10 @@
     --color: hsl(219, 30%, 20%); /* Cor do texto no modo claro */
 }
 
-/* Altera as cores de fundo e texto quando o atributo data-dark-mode="true" está ativo no body */
+/* Mantém suas variáveis atuais */
 [data-dark-mode="true"] {
-    --bg: hsl(219, 30%, 12%); /* Fundo escuro */
-    --color: hsl(219, 30%, 98%); /* Texto claro */
+    --bg: hsl(219, 30%, 12%);
+    --color: hsl(219, 30%, 98%);
 }
 
 /* Estilização do corpo da página */
@@ -149,6 +156,12 @@ main,
             hsl(210 10% 10% / 0.2),
         calc(var(--width) * 0) calc(var(--width) * 0.02)
             calc(var(--width) * 0.5) 0 hsl(210 10% 100% / 0.15);
+}
+
+/* Restaura o foco visível no botão de tema */
+.toggle:focus-visible {
+    outline: 3px solid hsl(204, 53%, 47%);
+    outline-offset: 4px;
 }
 
 /* Pseudo-elemento que cria a sombra interna (efeito de profundidade no botão) */
@@ -405,6 +418,13 @@ div.contato {
     transform: translateY(-2px);
 }
 
+/* Define o tamanho dos ícones de contato */
+.contato img {
+    width: 44px;
+    height: 44px;
+    display: block;
+}
+
 /* Espaçamento uniforme para os ícones de linguagens e ferramentas */
 .tecnologias {
     display: flex;
@@ -456,12 +476,6 @@ div.contato {
     height: 44px;
 }
 
-/* Deixa os ícones pretos (GitHub e Markdown) brancos no modo escuro */
-[data-dark-mode="true"] .tech-btn img[alt="Github"],
-[data-dark-mode="true"] .tech-btn img[alt="Markdown"] {
-    filter: invert(1);
-}
-
 .tech-btn:hover,
 .tech-btn.ativo {
     border-color: hsl(204, 53%, 47%);
@@ -475,8 +489,7 @@ div.contato {
     border-radius: 12px;
     background: hsl(219 30% 50% / 0.12);
     border: 1px solid hsl(219 30% 50% / 0.25);
-    height: 175px;
-    overflow-y: auto;
+    min-height: 175px;
 }
 
 .tech-detalhes h3 {
